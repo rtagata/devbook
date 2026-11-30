@@ -17,8 +17,8 @@ type Usuario struct {
 }
 
 // Preparar vai chamar os metodos para validar e formatar o usuario recebido
-func (usuario *Usuario) Preparar() error {
-	if erro := usuario.validar(); erro != nil {
+func (usuario *Usuario) Preparar(etapa string) error {
+	if erro := usuario.validar(etapa); erro != nil {
 		return erro
 	}
 
@@ -26,7 +26,7 @@ func (usuario *Usuario) Preparar() error {
 	return nil
 }
 
-func (usuario *Usuario) validar() error {
+func (usuario *Usuario) validar(etapa string) error {
 	if usuario.Nome == "" {
 		return errors.New("O nome é obrigatorio e nao pode estar em branco.")
 	}
@@ -39,7 +39,7 @@ func (usuario *Usuario) validar() error {
 		return errors.New("O email é obrigatorio e nao pode estar em branco.")
 	}
 
-	if strings.TrimSpace(usuario.Senha) == "" {
+	if etapa == "cadastro" && strings.TrimSpace(usuario.Senha) == "" {
 		return errors.New("A senha é obrigatoria e nao pode estar em branco.")
 	}
 
