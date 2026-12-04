@@ -10,3 +10,11 @@ CREATE TABLE usuarios (
   senha VARCHAR(100) NOT NULL,
   criadoEm TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE seguidores (
+  usuario_id INT NOT NULL,
+  seguidor_id INT NOT NULL,
+  PRIMARY KEY (usuario_id, seguidor_id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+  FOREIGN KEY (seguidor_id) REFERENCES usuarios(id) ON DELETE CASCADE
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
