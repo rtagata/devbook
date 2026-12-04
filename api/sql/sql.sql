@@ -1,7 +1,9 @@
 CREATE DATABASE IF NOT EXISTS `devbook`;
 USE devbook;
 
+DROP TABLE IF EXISTS seguidores;
 DROP TABLE IF EXISTS usuarios;
+
 CREATE TABLE usuarios (
   id INT  AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(50) NOT NULL,
@@ -13,8 +15,8 @@ CREATE TABLE usuarios (
 
 CREATE TABLE seguidores (
   usuario_id INT NOT NULL,
-  seguidor_id INT NOT NULL,
-  PRIMARY KEY (usuario_id, seguidor_id),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
-  FOREIGN KEY (seguidor_id) REFERENCES usuarios(id) ON DELETE CASCADE
+  seguidor_id INT NOT NULL,
+  FOREIGN KEY (seguidor_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+  PRIMARY KEY (usuario_id, seguidor_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
