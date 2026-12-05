@@ -75,13 +75,15 @@ func (repositorio Publicacoes) Buscar(usuarioID uint64) ([]modelos.Publicacao, e
 		INNER JOIN usuarios u ON u.id = p.autor_id
 		INNER JOIN seguidores s ON s.usuario_id = p.autor_id
 		WHERE u.id = ? OR s.seguidor_id = ?
+		order by 1 desc
 	`, usuarioID, usuarioID)
 	if erro != nil {
 		return []modelos.Publicacao{}, erro
 	}
 	defer linhas.Close()
 
-	publicacoes := make([]modelos.Publicacao, 0)
+	var publicacoes []modelos.Publicacao
+
 	for linhas.Next() {
 		var publicacao modelos.Publicacao
 		if erro = linhas.Scan(
