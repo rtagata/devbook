@@ -8,3 +8,9 @@ insert into seguidores (usuario_id, seguidor_id) values
 (1, 2),
 (3, 1),
 (1, 3);
+
+
+insert into publicacoes (titulo, conteudo, autor_id) values
+("Titulo 1", "Conteudo da publicação 1", 1),
+("Titulo 2", "Conteudo da publicação 2", 2),
+("Titulo 3", "Conteudo da publicação 3", 3);
