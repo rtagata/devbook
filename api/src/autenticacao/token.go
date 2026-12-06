@@ -12,6 +12,8 @@ import (
 	jwt "github.com/dgrijalva/jwt-go"
 )
 
+var parseToken = jwt.Parse
+
 func CriarToken(usuarioID uint64) (string, error) {
 	permissoes := jwt.MapClaims{}
 	permissoes["authorized"] = true
@@ -24,7 +26,7 @@ func CriarToken(usuarioID uint64) (string, error) {
 // ValidarToken verifica se o token passado na requisicao é valido
 func ValidarToken(r *http.Request) error {
 	tokenString := extrairToken(r)
-	token, erro := jwt.Parse(tokenString, retornarChaveDeVerificacao)
+	token, erro := parseToken(tokenString, retornarChaveDeVerificacao)
 	if erro != nil {
 		return erro
 	}
@@ -37,7 +39,7 @@ func ValidarToken(r *http.Request) error {
 // ExtrairUsuarioID vai retornar o usuarioId que esta salvo no token
 func ExtrairUsuarioID(r *http.Request) (uint64, error) {
 	tokenString := extrairToken(r)
-	token, erro := jwt.Parse(tokenString, retornarChaveDeVerificacao)
+	token, erro := parseToken(tokenString, retornarChaveDeVerificacao)
 	if erro != nil {
 		return 0, erro
 	}

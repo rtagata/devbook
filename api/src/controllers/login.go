@@ -11,6 +11,8 @@ import (
 	"net/http"
 )
 
+var criarToken = autenticacao.CriarToken
+
 // Login é responsavel por autenticar um usuario na API
 func Login(w http.ResponseWriter, r *http.Request) {
 	corpoRequisicao, erro := io.ReadAll(r.Body)
@@ -44,7 +46,7 @@ func Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	token, erro := autenticacao.CriarToken(usuarioSalvoNoBanco.ID)
+	token, erro := criarToken(usuarioSalvoNoBanco.ID)
 	if erro != nil {
 		http.Error(w, erro.Error(), http.StatusInternalServerError)
 		return

@@ -8,10 +8,23 @@ import (
 	"net/http"
 )
 
-func main() {
-	config.Carregar()
-	r := router.Gerar()
+var (
+	carregarConfig    = config.Carregar
+	gerarRouter       = router.Gerar
+	ouvirServidor     = http.ListenAndServe
+	executarAplicacao = executar
+	logFatal          = log.Fatal
+)
 
+func executar() error {
+	carregarConfig()
+	r := gerarRouter()
 	fmt.Printf("Escutando na porta %d", config.Porta)
-	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%d", config.Porta), r))
+	return ouvirServidor(fmt.Sprintf(":%d", config.Porta), r)
+}
+
+func main() {
+	if erro := executarAplicacao(); erro != nil {
+		logFatal(erro)
+	}
 }

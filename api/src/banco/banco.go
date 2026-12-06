@@ -7,8 +7,11 @@ import (
 	_ "github.com/go-sql-driver/mysql" // Driver
 )
 
-func Conectar() (*sql.DB, error) {
-	db, erro := sql.Open("mysql", config.StringConexaoBanco)
+var Conectar = conectar
+var abrir = sql.Open
+
+func conectar() (*sql.DB, error) {
+	db, erro := abrir("mysql", config.StringConexaoBanco)
 	if erro != nil {
 		return nil, erro
 	}

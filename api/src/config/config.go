@@ -25,7 +25,7 @@ func Carregar() {
 	var erro error
 
 	if erro = godotenv.Load(); erro != nil {
-		log.Fatalf("Erro ao carregar variaveis de ambiente: %s", erro)
+		log.Printf("Erro ao carregar variaveis de ambiente: %s", erro)
 	}
 
 	Porta, erro = strconv.Atoi(os.Getenv("API_PORT"))
